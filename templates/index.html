@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Golf Simulator &amp; Swing Analyzer</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <span class="logo">⛳</span>
+      <h1>Golf Simulator &amp; Swing Path Analyzer</h1>
+    </div>
+  </header>
+
+  <main class="app-grid">
+    <!-- ── CONTROL PANEL ── -->
+    <aside class="control-panel">
+
+      <section class="panel-section">
+        <h2>Club Selection</h2>
+        <div id="club-grid" class="club-grid">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <h2>Swing Parameters</h2>
+
+        <label class="slider-label">
+          Club Speed
+          <span class="slider-value" id="val-club-speed">85</span> mph
+        </label>
+        <input type="range" id="club-speed" min="30" max="130" step="1" value="85" />
+
+        <label class="slider-label">
+          Club Path
+          <span class="slider-value" id="val-club-path">0.0</span>°
+          <span class="hint">(+ inside-out / − outside-in)</span>
+        </label>
+        <input type="range" id="club-path" min="-20" max="20" step="0.5" value="0" />
+
+        <label class="slider-label">
+          Face Angle
+          <span class="slider-value" id="val-face-angle">0.0</span>°
+          <span class="hint">(+ open / − closed)</span>
+        </label>
+        <input type="range" id="face-angle" min="-15" max="15" step="0.5" value="0" />
+      </section>
+
+      <section class="panel-section">
+        <h2>Conditions</h2>
+
+        <label class="slider-label">
+          Wind Speed
+          <span class="slider-value" id="val-wind-speed">0</span> mph
+        </label>
+        <input type="range" id="wind-speed" min="0" max="30" step="1" value="0" />
+
+        <label class="slider-label">
+          Wind Direction
+          <span class="slider-value" id="val-wind-dir">0</span>°
+          <span class="hint">(0° = headwind, 90° = left crosswind)</span>
+        </label>
+        <input type="range" id="wind-dir" min="0" max="360" step="5" value="0" />
+
+        <label class="slider-label">
+          Altitude
+          <span class="slider-value" id="val-altitude">0</span> ft
+        </label>
+        <input type="range" id="altitude" min="0" max="7000" step="100" value="0" />
+      </section>
+
+      <button id="simulate-btn" class="btn-simulate">Simulate Shot</button>
+      <div id="error-msg" class="error-msg hidden"></div>
+    </aside>
+
+    <!-- ── RESULTS PANEL ── -->
+    <section class="results-panel">
+
+      <!-- Shot Info Bar -->
+      <div id="shot-info" class="shot-info hidden">
+        <span id="shot-shape-badge" class="shot-badge">—</span>
+        <div class="stat-grid">
+          <div class="stat"><span class="stat-val" id="stat-carry">—</span><span class="stat-lbl">Carry (yds)</span></div>
+          <div class="stat"><span class="stat-val" id="stat-height">—</span><span class="stat-lbl">Max Height (yds)</span></div>
+          <div class="stat"><span class="stat-val" id="stat-lateral">—</span><span class="stat-lbl">Lateral (yds)</span></div>
+          <div class="stat"><span class="stat-val" id="stat-time">—</span><span class="stat-lbl">Flight Time (s)</span></div>
+          <div class="stat"><span class="stat-val" id="stat-ball-speed">—</span><span class="stat-lbl">Ball Speed (mph)</span></div>
+          <div class="stat"><span class="stat-val" id="stat-spin">—</span><span class="stat-lbl">Spin Rate (rpm)</span></div>
+        </div>
+        <p id="shot-description" class="shot-description"></p>
+      </div>
+
+      <div class="charts-row">
+        <!-- Side view -->
+        <div class="chart-box">
+          <h3>Side View — Ball Flight</h3>
+          <canvas id="chart-side"></canvas>
+        </div>
+        <!-- Top-down view -->
+        <div class="chart-box">
+          <h3>Top-Down View</h3>
+          <canvas id="chart-top"></canvas>
+        </div>
+      </div>
+
+      <!-- Swing path diagram -->
+      <div class="swing-diagram-box">
+        <h3>Swing Path Diagram</h3>
+        <canvas id="swing-canvas" width="380" height="220"></canvas>
+        <div class="swing-legend">
+          <span class="legend-item path-color">━ Club Path</span>
+          <span class="legend-item face-color">━ Face Angle</span>
+          <span class="legend-item target-color">╌ Target Line</span>
+        </div>
+      </div>
+
+      <div id="placeholder" class="placeholder">
+        <p>Select a club and press <strong>Simulate Shot</strong> to begin.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
